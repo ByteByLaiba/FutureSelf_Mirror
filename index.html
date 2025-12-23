@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🔮 FutureSelf Mirror</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  
+  <div class="container">
+    <div class="header-glow"></div>
+    <h1>🔮 FutureSelf Mirror</h1>
+    <p class="subtitle">Visualize yourself 6 months from today</p>
+
+    <div class="input-group">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" />
+    </div>
+
+    <div class="input-group">
+      <label for="currentHabit">Current Habit to Break</label>
+      <textarea id="currentHabit" placeholder="What habit holds you back? (e.g., scrolling social media for hours, procrastinating on important tasks)"></textarea>
+    </div>
+
+    <div class="input-group">
+      <label for="newHabit">Habit You Want to Build</label>
+      <textarea id="newHabit" placeholder="What do you want to become? (e.g., meditate daily, exercise consistently, read every morning)"></textarea>
+    </div>
+
+    <button onclick="generateFuture()" id="generateBtn">
+      <span>✨ Reveal My Future</span>
+    </button>
+
+    <div class="card hidden" id="result">
+      <div class="result-header">
+        <h2>✨ Your Future Self</h2>
+        <div class="progress-indicator">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+      
+      <div class="predictions-section">
+        <h3>📖 Your Transformation Journey</h3>
+        <ul id="futureList"></ul>
+      </div>
+
+      <div class="timeline-section">
+        <h3>📅 6-Month Timeline</h3>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </div>
+
+    <button id="newBtn" class="hidden secondary-btn" onclick="resetPrediction()">
+      🔄 New Prediction
+    </button>
+
+    <div class="footer-note">
+      <p>Your transformation is unique. This prediction is based on behavioral science and habit formation research.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
